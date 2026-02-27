@@ -1,0 +1,3 @@
+This website is StatLab, an interactive statistics learning platform.
+It organizes 22 theorems and 51 distributions across a Home page, Learning Path, Concept Library, Concept Workspace, and Saved Progress page.
+Each concept has LaTeX-readable formulas, a simple explanation, an example, and an interactive demo, with your progress saved locally (favorites, completed items, recent learning, and study time).

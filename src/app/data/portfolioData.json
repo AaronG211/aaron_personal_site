@@ -1,0 +1,369 @@
+{
+  "brand": {
+    "handle": "aarongao.dev",
+    "ownerName": "Aaron G. ",
+    "footerCaption": "Designed & built with React + TypeScript"
+  },
+  "navLinks": [
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Experience",
+      "href": "#experience"
+    },
+    {
+      "label": "Education",
+      "href": "#education"
+    },
+    {
+      "label": "Projects",
+      "href": "#projects"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "hero": {
+    "availabilityText": "Open to new opportunities",
+    "headingPrefix": "Hi, I'm",
+    "name": "Aaron Gao",
+    "intro": "Software Engineer & Data Scientist building intelligent systems at the intersection of",
+    "focusAreas": [
+      "artificial intelligence",
+      "statistical modeling",
+      "full-stack development"
+    ],
+    "primaryCta": {
+      "label": "View My Work",
+      "href": "#projects"
+    },
+    "secondaryCta": {
+      "label": "Get In Touch",
+      "href": "#contact"
+    },
+    "socialLinks": [
+      {
+        "icon": "Github",
+        "href": "https://github.com",
+        "label": "GitHub"
+      },
+      {
+        "icon": "Linkedin",
+        "href": "https://www.linkedin.com/in/aaron-gao-a9a577311/",
+        "label": "LinkedIn"
+      },
+      {
+        "icon": "Mail",
+        "href": "mailto:alex@example.com",
+        "label": "Email"
+      }
+    ]
+  },
+  "about": {
+    "section": {
+      "label": "// about",
+      "title": "A bit about me",
+      "description": "I'm passionate about using"
+    },
+    "portrait": {
+      "src": "/aarons-portrait.png",
+      "alt": "Aaron's Portrait"
+    },
+    "stats": [
+      {
+        "value": "3+",
+        "label": "Years Experience"
+      },
+      {
+        "value": "2",
+        "label": "Ongoing Research "
+      },
+      {
+        "value": "15+",
+        "label": "Projects"
+      },
+      {
+        "value": "5",
+        "label": "Developed Trading Strategies"
+      }
+    ],
+    "skills": [
+      {
+        "icon": "Code2",
+        "title": "Full-Stack Engineering",
+        "description": "",
+        "tags": [
+          "REACT",
+          "HTML + CSS",
+          "PYTHON",
+          "JAVASCRIPT"
+        ]
+      },
+      {
+        "icon": "BrainCircuit",
+        "title": "AI Applications Development",
+        "description": "",
+        "tags": [
+          "API Integration",
+          "Postgre SQL",
+          "Workflow Design",
+          "Online Deployment"
+        ]
+      },
+      {
+        "icon": "Database",
+        "title": "Financial Engineering ",
+        "description": "",
+        "tags": [
+          "Big Data",
+          "AlgoTrading ",
+          "Data Mining",
+          "Risk Management"
+        ]
+      },
+      {
+        "icon": "Globe ",
+        "title": "Statistical Modeling",
+        "description": "",
+        "tags": [
+          "R",
+          "Spatial Analysis",
+          "Regression",
+          "Time Series"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "section": {
+      "label": "// experience",
+      "title": "Where I've worked",
+      "description": "Building products and diving into researches in interdisciplinary fields. "
+    },
+    "items": [
+      {
+        "role": "Quantitative Researcher ",
+        "company": "RegentQuant",
+        "location": "Santa Clara, CA",
+        "period": "2025 Feb - Present",
+        "description": "Quantitative research and end-to-end development of an automated trading system. Engineered a mean-reversion strategy and scalable data infrastructure.",
+        "highlights": [
+          "Developed an R-based mean-reversion strategy using multivariate regression to capture idiosyncratic drawdowns, validating risk-adjusted returns (Sharpe/Sortino).",
+          "Engineered a data pipeline and PostgreSQL database via Polygon.io API to manage daily OHLCV data for 12,000+ U.S. equities, accelerating large-scale statistical research.",
+          "Deployed a fully automated trading system integrating Python/R logic with the Interactive Brokers (IB TWS) API and cron, enabling zero-intervention live market execution."
+        ],
+        "tags": [
+          "Python",
+          "SQL",
+          "R",
+          "CronTab",
+          "IBKR TraderWorkstation"
+        ],
+        "current": true
+      },
+      {
+        "role": "Data Mining Research Assistant",
+        "company": "Washington University in St. Louis",
+        "location": "St. Louis, MO",
+        "period": "2025 Dec - Present",
+        "description": "Built a AI-powered, full-pipeline PXRD extraction and reconstruction system for academic PDFs: detect PXRD pages, crop graph panels, redigitalize curves into structured numeric data, and replot publication-like PXRD profiles for analysis and reuse.",
+        "highlights": [
+          "Designed and implemented a Python pipeline (PyMuPDF, OpenCV, NumPy, SciPy, Pandas, OpenAI Vision) for page-level PXRD detection, graph cropping, axis parsing, curve tracing, and CSV generation.\n",
+          "Developed a robust redigitalization workflow with AI+CV axis calibration, anti-noise curve tracking, despiking/smoothing, and baseline-correction outputs (intensity_raw, intensity_smooth, intensity_baseline_corrected).",
+          "Built a Streamlit web app for multi-PDF batch processing with visual 4-stage workflow, QA overlays, per-graph manual axis override, and one-click artifact packaging (ZIP)."
+        ],
+        "tags": [
+          "Python",
+          "Computer Vision",
+          "OpenCV",
+          "Streamlit",
+          "Signal Processing"
+        ],
+        "current": true
+      },
+      {
+        "role": "Undergraduate Researcher",
+        "company": "Washington University in St. Louis",
+        "location": "St. Louis, MO",
+        "period": "2025 Jan - Present",
+        "description": "Guided by Professor Joe Guinness, researched geographic information diffusion in equity markets by linking S&P 500 headquarters location to stock returns. Built an end-to-end dataset and regression framework with market, sector, and location factors.",
+        "highlights": [
+          "Built a reproducible R/Python pipeline integrating WRDS (CRSP), SEC EDGAR 10-K filings, and U.S. Census geospatial crosswalks",
+          "Constructed a 500×48 monthly panel (24,000 firm-month observations; 2016-01 to 2019-12) using no-look-ahead rolling updates from 10-K HQ ZIP disclosures",
+          "Estimated a weighted two-way fixed-effects panel regression decomposing firm-month returns into market, 11-sector, and geography spillover factors."
+        ],
+        "tags": [
+          "R",
+          "WRDS",
+          "Econometrics",
+          "Linear Regression",
+          "Time Series"
+        ],
+        "current": true
+      }
+    ]
+  },
+  "education": {
+    "section": {
+      "label": "// education",
+      "title": "Academic background",
+      "description": ""
+    },
+    "items": [
+      {
+        "degree": "B.S. in Computer Science & Statistics ",
+        "school": "Washington University in St. Louis",
+        "period": "2024 - 2027",
+        "focus": "",
+        "coursework": [
+          "Algorithms & Data Structures (CSE 247)",
+          "Data Mining (CSE 5104)",
+          "Intro to AI (CSE 4102)",
+          "Linear Statistical Model (SDS 439)",
+          "Probability (SDS 493)"
+        ],
+        "achievements": [
+          "Dean's List 2024",
+          "Dean's List 2025",
+          "Hackathon 2025 Podium"
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "section": {
+      "label": "// projects",
+      "title": "Things I've built",
+      "description": "Three SWE projects with demo videos, plus my statistics research papers."
+    },
+    "items": [
+      {
+        "category": "swe",
+        "title": "TaxPal",
+        "description": "AI-powered tax planning assistant that helps users identify needed U.S. tax forms, choose a filing path, and prepare documents with a step-by-step readiness tracker. Prototype won 3rd place at WashU 2025 Hackathon.",
+        "demoVideo": "/projects/taxpal-demo.mp4",
+        "tags": [
+          "React",
+          "AI Assistant",
+          "Product UX",
+          "Hackathon"
+        ],
+        "featured": true,
+        "github": "https://github.com/AaronG211/TaxPal",
+        "live": ""
+      },
+      {
+        "category": "swe",
+        "title": "StatLab",
+        "description": "Interactive statistics learning platform organizing 22 theorems and 51 distributions across guided modules. Includes LaTeX formulas, plain-language explanations, examples, interactive demos, and local progress tracking.",
+        "demoVideo": "/projects/statlab-demo.m4v",
+        "tags": [
+          "Education Tech",
+          "Statistics",
+          "LaTeX",
+          "Interactive UI"
+        ],
+        "featured": true,
+        "github": "https://github.com/AaronG211/statLab",
+        "live": ""
+      },
+      {
+        "category": "swe",
+        "title": "PXRD Fetcher",
+        "description": "Python + Streamlit app that processes academic PDFs to detect PXRD figures, crop graph panels, digitize plotted curves into CSV, and reconstruct PXRD plots with computer vision and signal denoising.",
+        "demoVideo": "/projects/pxrdfetcher-demo.mp4",
+        "tags": [
+          "Python",
+          "Streamlit",
+          "OpenCV",
+          "NumPy",
+          "SciPy"
+        ],
+        "featured": true,
+        "github": "https://github.com/AaronG211/pxrdFetcher",
+        "live": ""
+      },
+      {
+        "category": "stats_research",
+        "title": "Statistical Research Papers",
+        "description": "Collection of five research papers spanning earnings reaction analysis, running surfaces, severe weather, tropical cyclones, and NFL game outcome prediction.",
+        "tags": [
+          "Statistics",
+          "Modeling",
+          "Time Series",
+          "Applied Research"
+        ],
+        "papers": [
+          {
+            "title": "Positive Earnings Surprises",
+            "file": "/projects/stats-positive-earnings-surprises.pdf"
+          },
+          {
+            "title": "Running Surfaces",
+            "file": "/projects/stats-running-surfaces.pdf"
+          },
+          {
+            "title": "Tornado Patterns",
+            "file": "/projects/stats-tornado-patterns.pdf"
+          },
+          {
+            "title": "Tropical Cyclone",
+            "file": "/projects/stats-tropical-cyclone.pdf"
+          },
+          {
+            "title": "NFL Result Prediction",
+            "file": "/projects/stats-nfl-result-prediction.pdf"
+          }
+        ],
+        "featured": false,
+        "github": "",
+        "live": ""
+      }
+    ]
+  },
+  "contact": {
+    "section": {
+      "label": "// contact",
+      "title": "Let's connect",
+      "description": "Interested in collaborating on research, or building startups together? See my contacts below!"
+    },
+    "email": "aarongao211@gmail.com",
+    "location": "St. Louis, MO",
+    "socialLinks": [
+      {
+        "icon": "Github",
+        "label": "GitHub",
+        "href": "https://github.com/AaronG211",
+        "handle": "AaronG211"
+      },
+      {
+        "icon": "Linkedin",
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/aaron-gao-a9a577311/",
+        "handle": "Aaron Gao "
+      }
+    ],
+    "form": {
+      "title": "Send a message",
+      "successMessage": "Thanks for reaching out. I will get back to you soon.",
+      "fields": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Your name"
+        },
+        "email": {
+          "label": "Email",
+          "placeholder": "your@email.com"
+        },
+        "message": {
+          "label": "Message",
+          "placeholder": "What's on your mind?"
+        }
+      },
+      "submitLabel": "Send Message"
+    }
+  }
+}
