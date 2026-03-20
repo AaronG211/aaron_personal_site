@@ -237,9 +237,24 @@
     "section": {
       "label": "// projects",
       "title": "Things I've built",
-      "description": "Three SWE projects with demo videos, plus my statistics research papers."
+      "description": "Four SWE projects with demo videos, plus my statistics research papers."
     },
     "items": [
+      {
+        "category": "swe",
+        "title": "Operon",
+        "description": "AI-powered consultant for independent restaurant owners. Upload sales, menu, and review data to get instant health scores, financial trend analysis, competitor research, supply chain recommendations, and an interactive AI chat that answers any question about your business.",
+        "demoVideo": "/projects/operon-demo.mp4",
+        "tags": [
+          "AI",
+          "Full-Stack",
+          "Data Analytics",
+          "Restaurant Tech"
+        ],
+        "featured": true,
+        "github": "https://github.com/AaronG211/operon",
+        "live": "https://www.youtube.com/watch?v=tFc8AvYqPX0"
+      },
       {
         "category": "swe",
         "title": "TaxPal",
