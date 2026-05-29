@@ -1,24 +1,24 @@
-import { Terminal } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
 export function Footer() {
   const { brand } = portfolioData;
 
   return (
-    <footer className="py-8 px-6 border-t border-border bg-background" data-editor-path="root.brand">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <Terminal className="w-4 h-4" />
-          <span style={{ fontSize: "0.8125rem", fontFamily: "'JetBrains Mono', monospace" }}>
-            {brand.handle}
-          </span>
+    <footer className="border-t border-border px-5 py-8" data-editor-path="root.brand">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-4 text-muted-foreground" style={{ fontSize: "0.75rem" }}>
+          <span className="text-primary">aaron@gao</span>:~$ echo "thanks for scrolling" <span className="cursor-blink" />
         </div>
-        <p className="text-muted-foreground" style={{ fontSize: "0.8125rem" }}>
-          {brand.footerCaption}
-        </p>
-        <p className="text-muted-foreground" style={{ fontSize: "0.75rem" }}>
-          &copy; {new Date().getFullYear()} {brand.ownerName}
-        </p>
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-border pt-4 sm:flex-row sm:items-center" style={{ fontSize: "0.75rem" }}>
+          <span className="text-foreground">{brand.handle}</span>
+          <span className="text-muted-foreground">{brand.footerCaption}</span>
+          <div className="flex items-center gap-4 text-muted-foreground">
+            <span>© {new Date().getFullYear()} {brand.ownerName.trim()}</span>
+            <a href="#" className="border border-border px-2 py-0.5 transition-colors hover:border-primary/50 hover:text-primary">
+              [↑ top]
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   );

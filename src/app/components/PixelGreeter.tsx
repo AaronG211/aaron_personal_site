@@ -1,9 +1,9 @@
 export function PixelGreeter() {
   return (
     <div className="pixel-greeter relative w-36 h-36 sm:w-40 sm:h-40">
-      <div className="absolute inset-0 rounded-2xl bg-white/75 border border-primary/15 shadow-[0_12px_28px_rgba(79,70,229,0.14)]" />
+      <div className="absolute inset-0 rounded-2xl bg-card/70 border border-primary/15 shadow-[0_12px_28px_var(--glow-primary)] backdrop-blur-sm" />
       <div
-        className="absolute -top-5 left-2 px-2 py-1 rounded-sm border-2 border-foreground/20 bg-white text-foreground z-20"
+        className="absolute -top-5 left-2 px-2 py-1 rounded-sm border-2 border-border-strong bg-card text-foreground z-20"
         style={{ fontSize: "0.6875rem", fontFamily: "'JetBrains Mono', monospace", fontWeight: 600 }}
       >
         beep bop

@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { SectionHeader } from "./AnimatedSection";
-import { ExternalLink, FileText, Github, PlayCircle } from "lucide-react";
+import { ExternalLink, Github, PlayCircle } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
 export function ProjectsSection() {
@@ -10,94 +10,75 @@ export function ProjectsSection() {
   const statsResearchProject = indexedProjects.find((p) => p.category === "stats_research");
 
   return (
-    <section id="projects" className="py-24 px-6 bg-white" data-editor-path="root.projects">
-      <div className="max-w-6xl mx-auto">
+    <section id="projects" className="relative border-t border-border px-5 py-24" data-editor-path="root.projects">
+      <div className="mx-auto max-w-6xl">
         <div data-editor-path="root.projects.section">
           <SectionHeader
+            index="04"
+            command="ls ~/projects"
             label={projects.section.label}
             title={projects.section.title}
             description={projects.section.description}
           />
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-6 mb-8">
+        <div className="mb-5 grid gap-5 lg:grid-cols-3">
           {softwareProjects.map((project, i) => (
             <motion.div
               key={project.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              className="group bg-background rounded-xl border border-border overflow-hidden hover:shadow-xl hover:border-primary/15 transition-all"
+              transition={{ duration: 0.5, delay: i * 0.07 }}
+              className="panel panel-glow group flex flex-col"
               data-editor-path={`root.projects.items[${project.editorIndex}]`}
             >
-              <div className="aspect-video overflow-hidden bg-muted relative border-b border-border">
+              <div className="flex items-center justify-between border-b border-border px-3 py-2 text-muted-foreground" style={{ fontSize: "0.6875rem" }}>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-down/70" />
+                  <span className="h-2 w-2 rounded-full bg-amber/70" />
+                  <span className="h-2 w-2 rounded-full bg-up/70" />
+                  <span className="ml-1.5 text-foreground">{project.title.toLowerCase()}.app</span>
+                </span>
+                <span className="flex items-center gap-1 text-up"><span className="h-1.5 w-1.5 bg-up blink" />RUN</span>
+              </div>
+
+              <div className="relative aspect-video overflow-hidden border-b border-border bg-muted">
                 {project.demoVideo ? (
-                  <video
-                    src={project.demoVideo}
-                    controls
-                    preload="metadata"
-                    className="w-full h-full object-cover"
-                  />
+                  <video src={project.demoVideo} controls preload="metadata" className="h-full w-full object-cover" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground gap-2">
-                    <PlayCircle className="w-5 h-5" />
-                    No demo media
+                  <div className="flex h-full w-full items-center justify-center gap-2 text-muted-foreground">
+                    <PlayCircle className="h-5 w-5" /> no_media
                   </div>
                 )}
               </div>
-              <div className="p-6">
-                <h3 className="text-foreground mb-2" style={{ fontWeight: 600, fontSize: "1.125rem" }}>
+
+              <div className="flex flex-1 flex-col p-4">
+                <h3 className="text-foreground transition-colors group-hover:text-primary" style={{ fontWeight: 600, fontSize: "1.0625rem" }}>
                   {project.title}
                 </h3>
-                <p className="text-muted-foreground mb-4" style={{ fontSize: "0.875rem", lineHeight: 1.7 }}>
+                <p className="font-body mt-2 text-muted-foreground" style={{ fontSize: "0.8125rem", lineHeight: 1.65 }}>
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-1.5 mb-5">
+                <div className="mt-3 flex flex-wrap gap-x-2.5 gap-y-1" style={{ fontSize: "0.6875rem" }}>
                   {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-0.5 bg-muted text-muted-foreground rounded"
-                      style={{ fontSize: "0.6875rem", fontFamily: "'JetBrains Mono', monospace" }}
-                    >
-                      {tag}
-                    </span>
+                    <span key={tag} className="text-muted-foreground">#{tag.trim().toLowerCase().replace(/\s+/g, "")}</span>
                   ))}
                 </div>
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="mt-4 flex flex-wrap items-center gap-2" style={{ fontSize: "0.75rem", fontWeight: 500 }}>
                   {project.demoVideo && (
-                    <a
-                      href={project.demoVideo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border text-muted-foreground hover:text-primary hover:border-primary/20 transition-colors"
-                      style={{ fontSize: "0.8125rem", fontWeight: 500 }}
-                    >
-                      <PlayCircle className="w-4 h-4" /> Demo Video
+                    <a href={project.demoVideo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 border border-border px-2.5 py-1 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary">
+                      <PlayCircle className="h-3.5 w-3.5" /> demo
                     </a>
                   )}
                   {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${project.title} GitHub`}
-                      title={`${project.title} GitHub`}
-                      className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-border text-muted-foreground hover:text-primary hover:border-primary/20 transition-colors"
-                    >
-                      <Github className="w-4 h-4" />
+                    <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 border border-border px-2.5 py-1 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary" aria-label={`${project.title} source`}>
+                      <Github className="h-3.5 w-3.5" /> src
                     </a>
                   )}
                   {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors"
-                      style={{ fontSize: "0.8125rem", fontWeight: 500 }}
-                    >
-                      <ExternalLink className="w-4 h-4" /> Live Demo
+                    <a href={project.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 border border-border px-2.5 py-1 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary">
+                      <ExternalLink className="h-3.5 w-3.5" /> live
                     </a>
                   )}
                 </div>
@@ -108,105 +89,50 @@ export function ProjectsSection() {
 
         {statsResearchProject && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="p-6 bg-background rounded-xl border border-border hover:shadow-lg hover:border-primary/15 transition-all"
+            className="panel"
             data-editor-path={`root.projects.items[${statsResearchProject.editorIndex}]`}
           >
-            <div className="flex items-start justify-between mb-3 gap-4">
-              <h3 className="text-foreground" style={{ fontWeight: 600, fontSize: "1.0625rem" }}>
-                {statsResearchProject.title}
-              </h3>
-              <span
-                className="px-2 py-0.5 bg-primary/5 text-primary rounded whitespace-nowrap"
-                style={{ fontSize: "0.75rem", fontWeight: 600 }}
-              >
-                5 papers
-              </span>
+            <div className="flex items-center justify-between border-b border-border px-4 py-2 text-muted-foreground" style={{ fontSize: "0.6875rem" }}>
+              <span><span className="text-primary">$</span> ls -la ~/research/papers</span>
+              <span>{(statsResearchProject.papers || []).length} files</span>
             </div>
-            <p className="text-muted-foreground mb-4" style={{ fontSize: "0.875rem", lineHeight: 1.7 }}>
-              {statsResearchProject.description}
-            </p>
-            <div className="flex flex-wrap gap-1.5 mb-4">
-              {statsResearchProject.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2 py-0.5 bg-muted text-muted-foreground rounded"
-                  style={{ fontSize: "0.6875rem", fontFamily: "'JetBrains Mono', monospace" }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <div className="grid sm:grid-cols-2 gap-2">
-              {(statsResearchProject.papers || []).map((paper) => (
-                <a
-                  key={paper.file}
-                  href={paper.file}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-between gap-2 p-3 rounded-lg border border-border bg-white hover:border-primary/20 hover:bg-primary/5 transition-all"
-                >
-                  <span className="flex items-center gap-2 text-foreground" style={{ fontSize: "0.8125rem", fontWeight: 500 }}>
-                    <FileText className="w-4 h-4 text-primary" />
-                    {paper.title}
-                  </span>
-                  <ExternalLink className="w-4 h-4 text-muted-foreground" />
-                </a>
-              ))}
+            <div className="p-4">
+              <p className="font-body mb-4 text-muted-foreground" style={{ fontSize: "0.875rem", lineHeight: 1.65 }}>
+                {statsResearchProject.description}
+              </p>
+              <div className="divide-y divide-border border border-border">
+                {(statsResearchProject.papers || []).map((paper, idx) => (
+                  <a
+                    key={paper.file}
+                    href={paper.file}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-primary/5"
+                    style={{ fontSize: "0.8125rem" }}
+                  >
+                    <span className="text-muted-foreground/70" style={{ fontSize: "0.6875rem" }}>-rw-r--r--</span>
+                    <span className="hidden text-muted-foreground/70 sm:inline" style={{ fontSize: "0.6875rem" }}>
+                      {String((idx + 1) * 7 + 3).padStart(3, "0")}K
+                    </span>
+                    <span className="text-foreground transition-colors group-hover:text-primary">
+                      {paper.title.trim().toLowerCase().replace(/\s+/g, "_")}.pdf
+                    </span>
+                    <ExternalLink className="ml-auto h-3.5 w-3.5 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
+                  </a>
+                ))}
+              </div>
+              <div className="mt-3 flex flex-wrap gap-x-2.5 gap-y-1" style={{ fontSize: "0.6875rem" }}>
+                {statsResearchProject.tags.map((tag) => (
+                  <span key={tag} className="text-muted-foreground">#{tag.trim().toLowerCase().replace(/\s+/g, "")}</span>
+                ))}
+              </div>
             </div>
           </motion.div>
         )}
-
-        <div className="grid md:grid-cols-3 gap-4 mt-6">
-          {indexedProjects
-            .filter((project) => project.category !== "swe" && project.category !== "stats_research")
-            .map((project, i) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -3, transition: { duration: 0.2 } }}
-              className="group p-5 bg-background rounded-xl border border-border hover:shadow-lg hover:border-primary/15 transition-all"
-              data-editor-path={`root.projects.items[${project.editorIndex}]`}
-            >
-              <div className="flex items-start justify-between mb-3">
-                <h3 className="text-foreground" style={{ fontWeight: 600 }}>
-                  {project.title}
-                </h3>
-              </div>
-              <p className="text-muted-foreground mb-4" style={{ fontSize: "0.8125rem", lineHeight: 1.6 }}>
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 bg-muted text-muted-foreground rounded"
-                    style={{ fontSize: "0.6875rem", fontFamily: "'JetBrains Mono', monospace" }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors"
-                  style={{ fontSize: "0.8125rem", fontWeight: 500 }}
-                >
-                  <Github className="w-4 h-4" /> View Source
-                </a>
-              )}
-            </motion.div>
-            ))}
-        </div>
       </div>
     </section>
   );
